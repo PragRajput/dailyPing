@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0f1117;
+  color: #e2e4f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Shimmer skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #1a1d27 25%, #22263a 50%, #1a1d27 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Stat value glow */
+.stat-value-glow {
+  text-shadow: 0 0 20px rgba(139, 133, 255, 0.45);
+}
+
+/* Card hover with glow border */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(108, 99, 255, 0.14);
+  border-color: rgba(108, 99, 255, 0.4);
+}
+
+/* File row hover */
+.file-row {
+  transition: background 0.15s ease;
+  border-radius: 6px;
+  padding: 3px 4px;
+  margin: 0 -4px;
+  cursor: default;
+}
+.file-row:hover { background: rgba(255, 255, 255, 0.05); }
+
+/* Stagger slide-up for list items */
+.stagger > *:nth-child(1) { animation: slideUp 0.35s ease both 0ms; }
+.stagger > *:nth-child(2) { animation: slideUp 0.35s ease both 50ms; }
+.stagger > *:nth-child(3) { animation: slideUp 0.35s ease both 100ms; }
+.stagger > *:nth-child(4) { animation: slideUp 0.35s ease both 150ms; }
+.stagger > *:nth-child(5) { animation: slideUp 0.35s ease both 200ms; }
+.stagger > *:nth-child(6) { animation: slideUp 0.35s ease both 250ms; }
+
+/* Summary reveal */
+.summary-reveal {
+  animation: slideUp 0.4s ease both;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0f1117; }
+::-webkit-scrollbar-thumb { background: #2e3148; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3d4060; }

@@ -1,0 +1,22 @@
+{
+  "name": "dailyping",
+  "private": true,
+  "workspaces": [
+    "extension",
+    "dashboard"
+  ],
+  "scripts": {
+    "start": "concurrently \"npm run dev --workspace=dashboard\" \"cd dashboard/client && npx vite build --watch\"",
+    "dev:dashboard": "concurrently \"npm run dev --workspace=dashboard\" \"cd dashboard/client && npx vite build --watch\"",
+    "dev:server": "npm run dev --workspace=dashboard",
+    "dev:client": "cd dashboard/client && npm run dev",
+    "build": "cd dashboard/client && npm run build",
+    "build:client": "cd dashboard/client && npm run build",
+    "build:extension": "npm run build --workspace=extension",
+    "package:extension": "npm run package --workspace=extension",
+    "install:all": "npm install --workspaces && cd dashboard/client && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
